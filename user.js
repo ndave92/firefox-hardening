@@ -210,17 +210,17 @@ Enter your personal overrides below this line: */
 /** AI ***/
 user_pref("browser.ml.chat.shortcuts", false); // hide the AI chatbot shortcut shown on text selection; default = true
 user_pref("browser.ml.chat.shortcuts.custom", false); // hide custom prompts in the AI chatbot shortcut menu; default = true
-user_pref("browser.ml.pageAssist.enabled", false); // disable AI page assist; default = false
-user_pref("browser.smartwindow.enabled", false); // disable Smart Window (AI browsing window); default = false
+// user_pref("browser.ml.pageAssist.enabled", false); // disable AI page assist; default = false
+// user_pref("browser.smartwindow.enabled", false); // disable Smart Window (AI browsing window); default = false
 user_pref("browser.tabs.groups.smart.userEnabled", false); // disable AI tab group suggestions (on-device model); default = true
 user_pref("browser.translations.automaticallyPopup", false); // don't offer translation automatically on foreign-language pages; default = true
 user_pref("browser.translations.enable", false); // disable Firefox Translations (on-device Bergamot ML models, page text is not sent to Mozilla); default = true
-user_pref("browser.urlbar.quicksuggest.mlEnabled", false); // disable the ML backend for Firefox Suggest; default = false
+// user_pref("browser.urlbar.quicksuggest.mlEnabled", false); // disable the ML backend for Firefox Suggest; default = false
 user_pref("extensions.ml.enabled", false); // disable the experimental ML inference API for extensions; the AI controls toggle in Settings sets this, browser.ai.control.default in user.js does not; default = true
-// user_pref("pdfjs.enableAltText", false); // disable the PDF editor's alt text feature, including the manual alt text editor, and never load the ML manager; default = true
-user_pref("pdfjs.enableAltTextModelDownload", false); // don't download the on-device alt text model for the PDF editor; default = false
-user_pref("pdfjs.enableGuessAltText", false); // disable AI-generated alt text suggestions for images added in the PDF editor; default = false
-user_pref("places.semanticHistory.featureGate", false); // disable AI semantic history search; default = false (true on Nightly, early Beta and Developer Edition)
+// user_pref("pdfjs.enableAltText", false); // disable the PDF editor's alt text feature, including the manual alt text editor, and never load the ML manager; desktop default = true; the viewer disables it for non-English locales unless explicitly set
+// user_pref("pdfjs.enableAltTextModelDownload", false); // don't download the on-device alt text model for the PDF editor; default = false
+// user_pref("pdfjs.enableGuessAltText", false); // disable AI-generated alt text suggestions for images added in the PDF editor; default = false
+// user_pref("places.semanticHistory.featureGate", false); // disable AI semantic history search; Release default = false (true on Nightly, early Beta and Developer Edition)
 
 /** ANTI-FINGERPRINTING ***/
 // user_pref("privacy.resistFingerprinting", true); // enable Resist Fingerprinting (RFP) in all windows; breaks some sites, read first: https://support.mozilla.org/kb/resist-fingerprinting; default = false
@@ -251,16 +251,16 @@ user_pref("extensions.postDownloadThirdPartyPrompt", false); // check the site's
 // user_pref("media.av1.enabled", false); // disable AV1 on hardware without AV1 decoding (e.g. Apple Silicon before M3), where software decoding (dav1d) costs CPU and battery; sites fall back to VP9 or H.264; default = true
 
 /** MOZILLA UI ***/
-// user_pref("browser.aboutaddons.novaThemesPickerEnabled", false); // hide the Nova themes picker in the Add-ons Manager; default = false
+// user_pref("browser.aboutaddons.novaThemesPickerEnabled", false); // hide the Nova themes picker in the Add-ons Manager; default = true
 user_pref("browser.menu.showViewImageInfo", true); // show "View Image Info" in the image context menu; default = false (true on Developer Edition)
 // user_pref("browser.newtabpage.activity-stream.nova.enabled", false); // use the classic New Tab page instead of the Nova redesign; default = true
 // user_pref("browser.newtabpage.activity-stream.system.showWeather", true); // force the New Tab weather widget on where Mozilla hasn't enabled it for your region; it fetches weather for your approximate location; default = set by region
 // user_pref("browser.newtabpage.activity-stream.weather.display", "simple"); // weather widget style: "simple" (temperature only) or "detailed"; default = "detailed"
 // user_pref("browser.nova.enabled", false); // use the classic Firefox UI instead of the Nova redesign; default = true
-user_pref("browser.tabs.splitView.enabled", true); // enable split view; default = true
+// user_pref("browser.tabs.splitView.enabled", true); // enable split view; default = true
 user_pref("identity.fxaccounts.toolbar.pxiToolbarEnabled", false); // hide Mozilla product promos in the account menu; default = true
 // user_pref("pdfjs.enableNova", false); // use the classic PDF viewer UI; Nova only applies while browser.nova.enabled is also true; default = true
-user_pref("sidebar.revamp", true); // enable the new sidebar; default = true
+// user_pref("sidebar.revamp", true); // enable the new sidebar; default = true
 
 /* widget.non-native-theme.scrollbar.style values (non-default styles are experimental):
 0 = default platform style
@@ -279,9 +279,9 @@ user_pref("media.peerconnection.ice.default_address_only", true); // WebRTC: gat
 user_pref("media.peerconnection.ice.proxy_only_if_behind_proxy", true); // WebRTC: send all traffic through the proxy when one is configured; default = false
 user_pref("network.captive-portal-service.enabled", false); // disable captive portal detection (plain HTTP requests to firefox-portal-detection.com); hotel and airport Wi-Fi login pages are no longer detected, open an http:// site manually; default = true
 user_pref("network.connectivity-service.enabled", false); // disable connectivity checks (plain HTTP requests to firefox-portal-detection.com); default = true
-user_pref("network.dns.echconfig.enabled", true); // use Encrypted Client Hello when a site's DNS HTTPS record offers it; works with DoH or the OS resolver; default = true
+// user_pref("network.dns.echconfig.enabled", true); // use Encrypted Client Hello when a site's DNS HTTPS record offers it; works with DoH or the OS resolver; default = true
 user_pref("network.file.disable_unc_paths", true); // block UNC network paths (\\server\share) in file:// URLs; Windows only; default = false
-user_pref("network.http.http3.use_nspr_for_io", false); // HTTP/3: use the Rust UDP I/O path instead of NSPR; default = false
+// user_pref("network.http.http3.use_nspr_for_io", false); // HTTP/3: use the Rust UDP I/O path instead of NSPR; default = false
 
 /* network.trr.mode values:
 0 = off (default)
@@ -296,7 +296,7 @@ user_pref("network.http.http3.use_nspr_for_io", false); // HTTP/3: use the Rust 
 /** PERFORMANCE ***/
 user_pref("browser.cache.memory.capacity", 524288); // memory cache size in KB (512 MB); with the disk cache off this is the whole HTTP cache, and the automatic size (-1) is capped at 32 MB; default = -1
 user_pref("browser.cache.memory.max_entry_size", 20480); // largest single entry kept in the memory cache, in KB (20 MB); default = 5120
-user_pref("content.notify.interval", 120000); // restore Mozilla's default; Betterfox sets 100000, which only shows slow-loading pages slightly sooner; comment this line out to use Betterfox's value; default = 120000
+// user_pref("content.notify.interval", 120000); // obsolete in Firefox 161; Mozilla removed the notification timer in bug 2075738
 user_pref("network.buffer.cache.size", 65536); // network buffer segment size in bytes; must be a power of 2, Betterfox's 65535 is not; default = 32768
 
 /** PERMISSIONS ***/
@@ -334,17 +334,16 @@ user_pref("dom.battery.enabled", false); // disable the Battery API; websites ca
 user_pref("browser.search.separatePrivateDefault.enabled", true); // use a separate default search engine in private windows; default = false
 user_pref("browser.search.separatePrivateDefault.featureGate", true); // show the private window search engine option in Settings; default = false
 // user_pref("browser.search.visualSearch.featureGate", false); // hide "Search Image with Google Lens" in the image context menu; using it sends the image to Google; default = true
-user_pref("browser.urlbar.addons.featureGate", false); // disable add-on suggestions in the address bar; default = false
-user_pref("browser.urlbar.amp.featureGate", false); // disable sponsored AMP suggestions in the address bar; default = false
-user_pref("browser.urlbar.fakespot.featureGate", false); // disable Fakespot suggestions in the address bar; default = false
-user_pref("browser.urlbar.mdn.featureGate", false); // disable MDN suggestions in the address bar; default = false
+user_pref("browser.urlbar.addons.featureGate", false); // disable add-on suggestions in the address bar; default = true in the US with supported English locales, false elsewhere
+user_pref("browser.urlbar.amp.featureGate", false); // disable sponsored AMP suggestions in the address bar; default = varies by region and locale
+user_pref("browser.urlbar.mdn.featureGate", false); // disable MDN suggestions in the address bar; default = true in the US with supported English locales, false elsewhere
 user_pref("browser.urlbar.showSearchTerms.enabled", false); // show the URL instead of the search terms on result pages; only matters while showSearchTerms.featureGate is true; default = true
-user_pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false); // disable non-sponsored Firefox Suggest results; default = false
-user_pref("browser.urlbar.suggest.quicksuggest.sponsored", false); // disable sponsored Firefox Suggest results; default = false
+// user_pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false); // migration only since Firefox 146; browser.urlbar.suggest.quicksuggest.all now controls both sponsored and non-sponsored Suggest results
+user_pref("browser.urlbar.suggest.quicksuggest.sponsored", false); // disable sponsored Firefox Suggest results; default = varies by region and locale
 user_pref("browser.urlbar.suggest.searches", false); // disable search engine suggestions in the address bar; default = true
-user_pref("browser.urlbar.weather.featureGate", false); // disable weather suggestions in the address bar; default = false
-user_pref("browser.urlbar.wikipedia.featureGate", false); // disable Wikipedia suggestions in the address bar; default = false
-user_pref("browser.urlbar.yelp.featureGate", false); // disable Yelp suggestions in the address bar; default = false
+user_pref("browser.urlbar.weather.featureGate", false); // disable weather suggestions in the address bar; default = varies by region and locale
+user_pref("browser.urlbar.wikipedia.featureGate", false); // disable Wikipedia suggestions in the address bar; default = varies by region and locale
+user_pref("browser.urlbar.yelp.featureGate", false); // disable Yelp suggestions in the address bar; default = true in the US with supported English locales, false elsewhere
 
 /** SECURITY ***/
 // user_pref("devtools.debugger.remote-enabled", false); // disable remote debugging connections; default = false in official Mozilla builds
@@ -354,7 +353,7 @@ user_pref("security.cert_pinning.enforcement_level", 2); // strict certificate p
 // user_pref("security.OCSP.enabled", 1); // fetch OCSP for DV and EV certificates (0 = off, 1 = DV and EV, 2 = EV only); Betterfox sets 0 and relies on CRLite; default = 1
 // user_pref("security.OCSP.require", true); // hard-fail: block the site when its OCSP server can't be reached; breaks sites while responders are down; default = false
 // user_pref("security.pki.crlite_mode", 2); // enforce CRLite revocation results (0 = off, 1 = telemetry only, 2 = enforce); default = 2
-user_pref("security.remote_settings.crlite_filters.enabled", true); // download CRLite revocation filters; default = true
+// user_pref("security.remote_settings.crlite_filters.enabled", true); // download CRLite revocation filters; default = true
 user_pref("security.ssl.require_safe_negotiation", true); // refuse TLS servers without secure renegotiation (RFC 5746); may break very old servers; default = false
 
 /* security.tls.version.min values:
@@ -377,7 +376,7 @@ user_pref("browser.sessionstore.privacy_level", 2); // don't save form data, POS
 // user_pref("privacy.clearOnShutdown_v2.cookiesAndStorage", true); // clear cookies and site data on shutdown, except sites with an exception; add sites you stay logged into as exceptions; default = true
 // user_pref("privacy.clearOnShutdown_v2.formdata", true); // clear saved form history on shutdown; default = false
 // user_pref("privacy.clearOnShutdown_v2.browsingHistoryAndDownloads", true); // clear browsing and download history on shutdown; default = true
-// user_pref("privacy.clearOnShutdown_v2.historyFormDataAndDownloads", true); // legacy pref kept only to migrate old settings; not needed on ESR 140 or later; default = true
+// user_pref("privacy.clearOnShutdown_v2.historyFormDataAndDownloads", true); // migration only; current shutdown settings use browsingHistoryAndDownloads and formdata separately
 // user_pref("privacy.clearOnShutdown_v2.siteSettings", false); // keep site settings on shutdown; default = false
 // user_pref("privacy.clearHistory.cache", true); // Clear History dialog: cache checked by default; default = true
 // user_pref("privacy.clearHistory.cookiesAndStorage", true); // Clear History dialog: cookies and site data checked by default; default = true
@@ -389,7 +388,7 @@ user_pref("browser.sessionstore.privacy_level", 2); // don't save form data, POS
 // user_pref("privacy.clearSiteData.siteSettings", true); // Settings > Clear Data: site settings checked by default; default = false
 
 /** TAB & WINDOW BEHAVIOR ***/
-user_pref("browser.link.open_newwindow", 3); // open links that target a new window in a new tab instead; default = 3
+// user_pref("browser.link.open_newwindow", 3); // open links that target a new window in a new tab instead; default = 3
 user_pref("browser.link.open_newwindow.restriction", 0); // apply open_newwindow to every window.open() call, including sized popups, so some login popups (OAuth, SSO) open as tabs (0 = all, 1 = never, 2 = except popups with features); default = 2
 user_pref("browser.tabs.searchclipboardfor.middleclick", false); // middle-clicking the new tab button doesn't open or search the clipboard text; default = false (true on Linux)
 user_pref("layout.word_select.eat_space_to_next_word", false); // double-clicking a word doesn't also select the space after it; default = true on Windows, false elsewhere
@@ -399,7 +398,7 @@ user_pref("beacon.enabled", false); // disable navigator.sendBeacon(); trackers 
 user_pref("browser.search.serpEventTelemetryCategorization.enabled", false); // disable categorization of search result pages for telemetry; default = true
 user_pref("identity.fxaccounts.telemetry.clientAssociationPing.enabled", false); // disable the Mozilla account client association ping; default = true
 user_pref("nimbus.telemetry.targetingContextEnabled", false); // disable Nimbus targeting context telemetry; default = true
-user_pref("toolkit.telemetry.reportingpolicy.firstRun", false); // mark the data reporting first run as done; only changes when the data choices notice appears, doesn't disable telemetry; default = unset
+user_pref("toolkit.telemetry.reportingpolicy.firstRun", false); // mark the data reporting first run as done; only changes when the data choices notice appears, doesn't disable telemetry; unset on a new profile; Firefox reads it as true on first run and then stores false
 
 /** VPN ***/
 user_pref("browser.contentblocking.report.hide_vpn_banner", true); // hide the Mozilla VPN banner on about:protections; default = false
