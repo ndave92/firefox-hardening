@@ -1,0 +1,9 @@
+#PersonalToolbar {
+  padding-block: 0 4px !important;
+}
+
+#PlacesToolbarItems > .bookmark-item,
+#OtherBookmarks {
+  padding-inline: 8px !important;
+  margin-inline: 0 !important;
+}

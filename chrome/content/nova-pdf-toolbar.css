@@ -1,0 +1,194 @@
+/*
+==========================================================
+PDF.js - Nova page navigation & unified page counter
+==========================================================*/
+
+/* Shared control sizing and spacing */
+html[mozdisallowselectionprint] #toolbarViewer {
+    --nova-toolbar-control-size: calc(
+        var(--toolbar-height) - 2 * var(--toolbar-vertical-padding) - 1px
+    );
+    --nova-toolbar-button-gap: 4px;
+    --nova-toolbar-pill-offset: 4px;
+}
+
+html[mozdisallowselectionprint] #toolbarViewerLeft {
+    --nova-page-counter-gap: 4px;
+    --nova-page-counter-padding-inline: 10px;
+    --nova-page-counter-font-size: 13px;
+    --nova-page-counter-line-height: 20px;
+}
+
+/* Match the page navigation and zoom button pairs. */
+#toolbarViewer .toolbarHorizontalGroup:has(> :is(#previous, #zoomOutButton)) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: var(--nova-toolbar-button-gap) !important;
+
+    & > .toolbarButton {
+        box-sizing: border-box !important;
+        width: var(--nova-toolbar-control-size) !important;
+        height: var(--nova-toolbar-control-size) !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        border-radius: 999px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    & > .splitToolbarButtonSeparator {
+        display: none !important;
+    }
+}
+
+/* An odd-sized icon shares the round button's pixel center. */
+#toolbarViewerLeft :is(#previous, #next)::before {
+    width: calc(var(--icon-size) - 1px) !important;
+    height: calc(var(--icon-size) - 1px) !important;
+}
+
+/* Unified page counter container */
+#toolbarViewerLeft > .toolbarHorizontalGroup:has(> #numPages) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+
+    height: var(--nova-toolbar-control-size) !important;
+    padding-inline: var(--nova-page-counter-padding-inline) !important;
+    padding-block: 0 !important;
+    margin: 0 !important;
+    margin-inline-start: var(--nova-toolbar-pill-offset) !important;
+    gap: var(--nova-page-counter-gap) !important;
+
+    border: 1px solid var(--field-border-color) !important;
+    border-radius: 999px !important;
+    background-color: var(--field-bg-color) !important;
+
+    font-family: system-ui, sans-serif !important;
+    font-size: var(--nova-page-counter-font-size) !important;
+    line-height: var(--nova-page-counter-line-height) !important;
+    font-weight: 400 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* Page input wrapper */
+#toolbarViewerLeft .loadingInput:has(> #pageNumber) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex: none !important;
+    order: 0 !important;
+}
+
+/* Editable current page number */
+#toolbarViewerLeft #pageNumber {
+    appearance: textfield !important;
+    box-sizing: border-box !important;
+
+    width: 1.6ch !important;
+    min-width: 1.6ch !important;
+    max-width: 4ch !important;
+    height: var(--nova-page-counter-line-height) !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    font-variant-numeric: tabular-nums !important;
+    font-weight: 500 !important;
+    text-align: center !important;
+    color: var(--field-color) !important;
+}
+
+/* If supported, allow the input to size to content */
+@supports (field-sizing: content) {
+    #toolbarViewerLeft #pageNumber {
+        field-sizing: content !important;
+        width: auto !important;
+        min-width: 1ch !important;
+        max-width: 4ch !important;
+    }
+}
+
+/* Total page count */
+#toolbarViewerLeft #numPages {
+    display: inline-block !important;
+    flex: none !important;
+    order: 2 !important;
+
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    font: inherit !important;
+    font-weight: 400 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: inherit !important;
+    color: var(--text-color-deemphasized) !important;
+    white-space: nowrap !important;
+}
+
+/* Center the English "of" prefix while keeping the native PDF.js label. */
+#toolbarViewerLeft > .toolbarHorizontalGroup:has(> #numPages:lang(en)[data-l10n-id="pdfjs-of-pages"]) {
+    --nova-page-of-half-width: 0.45em;
+    --nova-page-of-space: 0.27em;
+
+    display: inline-grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    column-gap: 0 !important;
+
+    & > .loadingInput {
+        grid-column: 1;
+        justify-self: center;
+        margin-inline-end: calc(var(--nova-page-of-half-width) + var(--nova-page-of-space)) !important;
+    }
+
+    & > #numPages {
+        grid-column: 2;
+        justify-self: start;
+        margin-inline-start: calc(-1 * var(--nova-page-of-half-width)) !important;
+    }
+}
+
+/* Match the zoom control to the page counter's toolbar height. */
+#toolbarViewerMiddle > #scaleSelectContainer {
+    height: var(--nova-toolbar-control-size) !important;
+    margin-inline-start: var(--nova-toolbar-pill-offset) !important;
+
+    & > #scaleSelect {
+        height: 100% !important;
+        min-height: 0 !important;
+        padding-block: 0 !important;
+    }
+}
+
+/* Hover */
+#toolbarViewerLeft > .toolbarHorizontalGroup:has(> #numPages):hover {
+    border-color: var(
+        --border-color-interactive-hover,
+        var(--field-border-color)
+    ) !important;
+}
+
+/* Focus ring around the whole pill */
+#toolbarViewerLeft > .toolbarHorizontalGroup:has(#pageNumber:focus-visible) {
+    outline: var(--focus-outline) !important;
+    outline-offset: 2px !important;
+}

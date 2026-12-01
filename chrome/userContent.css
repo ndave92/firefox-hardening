@@ -1,5 +1,6 @@
 /* Main Firefox userContent.css
-   Keep this file small and import per-site fixes. 
-   You should enable "toolkit.legacyUserProfileCustomizations.stylesheets" in about:config or user.js by setting it to true, because Firefox does not load userChrome.css and/or userContent.css by default.*/
+   Keep this file small and import per-site and PDF viewer fixes. */
 
-@import url("epic.css");
+@import url("content/epic-games-store.css");
+@import url("content/nova-pdf-sidebar.css");
+@import url("content/nova-pdf-toolbar.css");
