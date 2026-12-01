@@ -1,0 +1,88 @@
+/*
+==========================================================
+Firefox PDF.js - Nova zoom dropdown
+==========================================================
+*/
+
+#ContentSelectDropdownPopup:has(> menuitem[label="Automatic Zoom"]) {
+    /* Nova palette */
+    --nova-zoom-bg: light-dark(#ffffff, #242326);
+    --nova-zoom-border: light-dark(#d0cdd4, #59575e);
+    --nova-zoom-hover: light-dark(#e8e4ed, #484351);
+    --nova-zoom-selected: light-dark(#dcd5e8, #605a6f);
+    --nova-zoom-text: light-dark(#15141a, #fbfbfe);
+
+    --panel-border-radius: 24px !important;
+    --panel-padding: 8px !important;
+    --panel-background-color: var(--nova-zoom-bg) !important;
+    --panel-border-color: var(--nova-zoom-border) !important;
+    --panel-text-color: var(--nova-zoom-text) !important;
+
+    --content-select-background-image: none !important;
+
+    --menuitem-border-radius: 999px !important;
+    --menuitem-padding-block: 0px !important;
+    --menuitem-padding-inline: 8px !important;
+    --menuitem-text-padding-block: 0px !important;
+    --menuitem-margin: 0px !important;
+    --menuitem-height: 32px !important;
+
+    /* Do not paint the outer popup */
+    appearance: none !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* The actual visible panel surface */
+#ContentSelectDropdownPopup:has(> menuitem[label="Automatic Zoom"])::part(content) {
+    background: var(--nova-zoom-bg) !important;
+    border: 1px solid var(--nova-zoom-border) !important;
+    border-radius: 24px !important;
+    padding: 8px !important;
+    overflow: clip !important;
+}
+
+/* Remove the legacy inner background */
+#ContentSelectDropdownPopup:has(> menuitem[label="Automatic Zoom"])::part(arrowscrollbox-scrollbox) {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* Menu item geometry and typography */
+#ContentSelectDropdownPopup:has(> menuitem[label="Automatic Zoom"]) > menuitem {
+    appearance: none !important;
+    box-sizing: border-box !important;
+
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+
+    margin: 0 !important;
+    padding: 0 8px !important;
+    border: none !important;
+    border-radius: 999px !important;
+
+    font: menu !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: normal !important;
+
+    color: var(--nova-zoom-text) !important;
+    background: transparent !important;
+    align-items: center !important;
+}
+
+/* Hover and keyboard navigation */
+#ContentSelectDropdownPopup:has(> menuitem[label="Automatic Zoom"]) > menuitem[_moz-menuactive="true"] {
+    background: var(--nova-zoom-hover) !important;
+    color: var(--nova-zoom-text) !important;
+}
+
+/* Selected zoom level */
+#ContentSelectDropdownPopup:has(> menuitem[label="Automatic Zoom"]) > menuitem[selected="true"] {
+    background: var(--nova-zoom-selected) !important;
+    color: var(--nova-zoom-text) !important;
+}

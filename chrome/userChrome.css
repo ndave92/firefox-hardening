@@ -1,9 +1,5 @@
-#PersonalToolbar {
-  padding-block: 0 4px !important;
-}
+/* Firefox browser UI customizations */
 
-#PlacesToolbarItems > .bookmark-item,
-#OtherBookmarks {
-  padding-inline: 8px !important;
-  margin-inline: 0 !important;
-}
+@import url("ui/bookmarks-toolbar.css");
+@import url("ui/screenshots.css");
+@import url("ui/nova-pdf-zoom-popup.css");
