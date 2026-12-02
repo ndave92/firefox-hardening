@@ -408,7 +408,7 @@ user_pref("browser.sessionstore.privacy_level", 2); // don't save form data, POS
 // user_pref("privacy.clearOnShutdown_v2.cookiesAndStorage", true); // clear cookies and site data on shutdown, except sites with an exception; add sites you stay logged into as exceptions; default = true
 // user_pref("privacy.clearOnShutdown_v2.downloads", true); // clear download history on shutdown even when browsingHistoryAndDownloads is false; hidden pref (no UI checkbox); default = false
 // user_pref("privacy.clearOnShutdown_v2.formdata", true); // clear saved form history on shutdown; default = false
-// user_pref("privacy.clearOnShutdown_v2.siteSettings", false); // keep site settings on shutdown; default = false
+// user_pref("privacy.clearOnShutdown_v2.siteSettings", true); // keep site settings on shutdown; default = false
 // user_pref("privacy.sanitize.sanitizeOnShutdown", true); // clear the selected data every time Firefox closes; default = false
 
 /** TAB & WINDOW BEHAVIOR ***/
