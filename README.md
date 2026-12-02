@@ -22,6 +22,65 @@ This repository provides a `user.js` file to configure Firefox for better privac
 
 5.  **Enjoy a more private and secure browsing experience!**
 
+## Platform-Specific Recommendations
+
+`user.js` is configured to work out of the box across Windows, macOS, and Linux—OS-specific settings for other platforms are harmlessly ignored by Firefox. All adjustments below should be made in the `MY OVERRIDES` section of `user.js` (uncomment to enable, comment out to revert to Firefox's default, or add an explicit override for Betterfox/Smoothfox settings). After commenting out a previously active preference, run `prefsCleaner.bat` or `prefsCleaner.sh` so `prefs.js` resets it to default.
+
+### Windows
+
+| Preference | Current State | Recommendation |
+| --- | --- | --- |
+| `network.file.disable_unc_paths` (`true`) | Enabled (`MY OVERRIDES`) | **Keep enabled** for security (blocks `\\server\share` UNC paths in `file://` URLs). Comment out only if you open SMB/network shares directly in Firefox. |
+| `layout.word_select.eat_space_to_next_word` (`false`) | Enabled (`MY OVERRIDES`) | **Keep enabled** if you don't want double-clicking a word to select the trailing space (Windows default is `true`). Comment out to restore native Windows behavior. |
+| `browser.privateWindowSeparation.enabled` (`false`) | Enabled (Betterfox) | Groups Private windows with normal windows on the taskbar. Add `user_pref("browser.privateWindowSeparation.enabled", true);` to `MY OVERRIDES` if you prefer a separate taskbar icon. |
+| `toolkit.winRegisterApplicationRestart` (`false`) | Commented out | **Enable** if you don't want Windows to automatically relaunch Firefox after a reboot/update. |
+| `geo.provider.ms-windows-location` (`false`) | Commented out | **Enable** if you grant geolocation to specific sites and want to block the Windows Location Service (Betterfox already blocks geolocation globally via `permissions.default.geo = 2`). |
+| `gfx.font_rendering.cleartype_params.rendering_mode` (`5`) & `cleartype_level` (`100`) | Commented out | **Optional**: Enable for sharper natural-symmetric ClearType font rendering instead of the system default. |
+| `widget.non-native-theme.win11.scrollbar.force-overlay-style` (`true`) | Commented out | **Optional (Windows 11)**: Enable for thin overlay scrollbars that expand on hover. |
+| `widget.windows.uwp-system-colors.highlight-accent` (`true`) | Commented out | **Keep disabled** for privacy; enabling uses the Windows accent color for text selection highlight but exposes it to websites via CSS system colors. |
+| `media.wmf.zero-copy-nv12-textures-force-enabled` (`true`) | Commented out | **Keep disabled** unless testing; forces zero-copy hardware video decoding on blocklisted GPUs/drivers, which can lower CPU usage but risks glitches or crashes. |
+| `media.av1.enabled` (`false`) | Commented out | **Optional (older hardware)**: Enable on GPUs/CPUs without hardware AV1 decoding to save CPU and battery (sites fall back to VP9/H.264). |
+
+### macOS
+
+| Preference | Current State | Recommendation |
+| --- | --- | --- |
+| `browser.helperApps.deleteTempFileOnExit` (`true`) | Enabled (`MY OVERRIDES`) | **Keep enabled** to clean up temp files from downloads opened in external apps on exit (macOS default is `false`). |
+| `widget.non-native-theme.use-theme-accent` (`false`) | Enabled (`MY OVERRIDES`) | **Keep enabled** for anti-fingerprinting (hides your macOS accent color from CSS `AccentColor`). Comment out if you prefer native macOS accent colors on form controls. |
+| `geo.provider.use_corelocation` (`false`) | Commented out | **Enable** if you grant geolocation to specific sites and want to block macOS Core Location (Betterfox already blocks geolocation globally). |
+| `media.av1.enabled` (`false`) | Commented out | **Enable on pre-M3 Apple Silicon and older Intel Macs** that lack hardware AV1 decoding, reducing CPU usage and battery drain (sites fall back to VP9/H.264). Leave commented out on M3 and newer. |
+
+### Linux
+
+| Preference | Current State | Recommendation |
+| --- | --- | --- |
+| `browser.tabs.searchclipboardfor.middleclick` (`false`) | Enabled (`MY OVERRIDES`) | **Keep enabled** to prevent middle-clicking the New Tab button from accidentally pasting/searching clipboard contents (Linux default is `true`). Comment out if you rely on this behavior. |
+| `widget.non-native-theme.use-theme-accent` (`false`) | Enabled (`MY OVERRIDES`) | **Keep enabled** for anti-fingerprinting (hides your GTK/desktop accent color from CSS `AccentColor`). Comment out to match your desktop theme accent. |
+| `apz.overscroll.enabled` (`true`) | Enabled (Smoothfox) | Enables elastic overscroll bounce (off by default on Linux). Add `user_pref("apz.overscroll.enabled", false);` to `MY OVERRIDES` if you prefer standard non-bouncing scroll. |
+| `geo.provider.use_geoclue` (`false`) | Commented out | **Enable** if you grant geolocation to specific sites and want to block the GeoClue service (Betterfox already blocks geolocation globally). |
+| `media.av1.enabled` (`false`) | Commented out | **Optional (older hardware)**: Enable on GPUs/CPUs without hardware AV1 decoding to save CPU and battery (sites fall back to VP9/H.264). |
+
+## Custom Stylesheets (`userChrome.css` & `userContent.css`)
+
+The optional [`chrome/`](./chrome) directory contains modular CSS tweaks for Firefox's browser UI (`userChrome.css`) and built-in/web content (`userContent.css`).
+
+### How to Enable
+
+1.  Ensure `toolkit.legacyUserProfileCustomizations.stylesheets` is set to `true` (already enabled in `user.js`; set it in `about:config` if you aren't using `user.js`).
+2.  Copy the `chrome` folder into your Firefox profile folder (alongside `user.js`).
+3.  Restart Firefox. To disable individual tweaks, comment out their `@import` line in `chrome/userChrome.css` or `chrome/userContent.css`.
+
+### What They Modify
+
+*   **`chrome/userChrome.css`** (browser UI):
+    *   `ui/bookmarks-toolbar.css`: Tightens bookmark item padding/margins on the bookmarks toolbar for a cleaner Nova layout.
+    *   `ui/screenshots.css`: Adjusts padding, spacing, and corner rounding on the Firefox Screenshots overlay buttons.
+    *   `ui/nova-pdf-zoom-popup.css`: Restyles the PDF.js zoom dropdown to match Nova's palette, rounded popup panel, and pill-shaped items instead of the legacy dropdown styling (scoped to the English `"Automatic Zoom"` label).
+*   **`chrome/userContent.css`** (web pages & built-in PDF viewer):
+    *   `content/epic-games-store.css`: Forces `image-rendering: auto` on `epicgames.com` and `store.epicgames.com` to fix jagged image scaling in Firefox.
+    *   `content/nova-pdf-sidebar.css`: Fixes alignment and icon centering issues in the Nova PDF.js sidebar (Pages header, Views selector, Add File button, and outline toggles).
+    *   `content/nova-pdf-toolbar.css`: Unifies the Nova PDF.js toolbar button sizing/spacing and combines the page number input and total page count into a single pill counter.
+
 ## Disclaimer
 
 Modifying Firefox preferences can sometimes cause issues with certain websites or browser features. If you experience any problems, you can try to identify the problematic preference by commenting out sections of the `user.js` file. If all else fails, you can restore your `prefs.js` backup.
