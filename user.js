@@ -246,7 +246,7 @@ Enter your personal overrides below this line: */
 user_pref("browser.translations.enable", false); // disable Firefox Translations (on-device Bergamot ML models, page text is not sent to Mozilla); default = true
 // user_pref("browser.urlbar.quicksuggest.mlEnabled", false); // disable the ML backend for Firefox Suggest; default = false
 user_pref("extensions.ml.enabled", false); // disable the experimental ML inference API for extensions; the AI controls toggle in Settings sets this, browser.ai.control.default in user.js does not; default = true
-// user_pref("pdfjs.enableAltText", false); // disable the PDF editor's alt text feature, including the manual alt text editor, and never load the ML manager; desktop default = true; the viewer disables it for non-English locales unless explicitly set
+user_pref("pdfjs.enableAltText", false); // disable the PDF editor's alt text feature, including the manual alt text editor, and never load the ML manager; desktop default = true; the viewer disables it for non-English locales unless explicitly set
 // user_pref("pdfjs.enableAltTextModelDownload", false); // don't download the on-device alt text model for the PDF editor; default = false
 // user_pref("pdfjs.enableGuessAltText", false); // disable AI-generated alt text suggestions for images added in the PDF editor; default = false
 // user_pref("places.semanticHistory.featureGate", false); // disable AI semantic history search; Release default = false (true on Nightly)
@@ -296,9 +296,7 @@ user_pref("extensions.postDownloadThirdPartyPrompt", false); // check the site's
 user_pref("browser.menu.showViewImageInfo", true); // show "View Image Info" in the image context menu; default = false (true on Developer Edition)
 // user_pref("browser.newtabpage.activity-stream.system.showWeather", true); // force the New Tab weather widget on where Mozilla hasn't enabled it for your region; it fetches weather for your approximate location; default = set by region
 // user_pref("browser.newtabpage.activity-stream.weather.display", "simple"); // weather widget style: "simple" (temperature only) or "detailed"; default = "detailed"
-// user_pref("browser.tabs.splitView.enabled", true); // enable split view; default = true
 user_pref("identity.fxaccounts.toolbar.pxiToolbarEnabled", false); // hide Mozilla product promos in the account menu; default = true
-// user_pref("sidebar.revamp", true); // enable the new sidebar; default = true
 
 /* widget.non-native-theme.scrollbar.style values (non-default styles are experimental):
 0 = default platform style
@@ -311,7 +309,6 @@ user_pref("identity.fxaccounts.toolbar.pxiToolbarEnabled", false); // hide Mozil
 // user_pref("widget.non-native-theme.win11.scrollbar.force-overlay-style", true); // always draw Windows 11 scrollbars in the thin overlay style that expands on hover; only affects Windows 11 style scrollbars; default = false
 
 /** NETWORK ***/
-// user_pref("captivedetect.canonicalURL", ""); // clear the captive portal probe URL; redundant while network.captive-portal-service.enabled is false; default = "http://firefox-portal-detection.com/generate_204"
 user_pref("media.peerconnection.ice.default_address_only", true); // WebRTC: gather candidates only from the default route interface, so other interfaces (e.g. outside a VPN) aren't exposed; may break some calls; default = false
 // user_pref("media.peerconnection.ice.no_host", true); // WebRTC: gather no host candidates at all; stronger, but breaks more calls; default = false
 user_pref("media.peerconnection.ice.proxy_only_if_behind_proxy", true); // WebRTC: send all traffic through the proxy when one is configured; default = false
@@ -319,7 +316,6 @@ user_pref("network.captive-portal-service.enabled", false); // disable captive p
 user_pref("network.connectivity-service.enabled", false); // disable connectivity checks (plain HTTP requests to firefox-portal-detection.com); default = true
 // user_pref("network.dns.echconfig.enabled", true); // use Encrypted Client Hello when a site's DNS HTTPS record offers it; works with DoH or the OS resolver; default = true
 user_pref("network.file.disable_unc_paths", true); // block UNC network paths (\\server\share) in file:// URLs; Windows only; default = false
-// user_pref("network.http.http3.use_nspr_for_io", false); // HTTP/3: use the Rust UDP I/O path instead of NSPR; default = false
 
 /* network.trr.mode values:
 0 = off (default)
@@ -383,7 +379,6 @@ user_pref("browser.urlbar.showSearchTerms.enabled", false); // show the URL inst
 // user_pref("browser.urlbar.yelp.featureGate", false); // disable Yelp suggestions in the address bar; redundant while browser.urlbar.quicksuggest.enabled is false (Betterfox); default = true in the US with supported English locales, false elsewhere
 
 /** SECURITY ***/
-// user_pref("devtools.debugger.remote-enabled", false); // disable remote debugging connections; default = false in official Mozilla builds
 user_pref("dom.disable_window_move_resize", true); // stop sites from moving or resizing the browser window; default = false
 user_pref("dom.security.https_only_mode_send_http_background_request", false); // HTTPS-Only: don't send a background plain HTTP request when HTTPS is slow; the fallback page may take longer to appear; default = true
 user_pref("security.cert_pinning.enforcement_level", 2); // strict certificate pinning, also for user-added root certificates; breaks antivirus HTTPS scanning, corporate TLS proxies and debugging proxies (mitmproxy, Fiddler) on pinned sites; default = 1
@@ -427,9 +422,6 @@ user_pref("beacon.enabled", false); // disable navigator.sendBeacon() (stays exp
 user_pref("browser.search.serpEventTelemetryCategorization.enabled", false); // disable categorization of search result pages for telemetry; default = true
 user_pref("identity.fxaccounts.telemetry.clientAssociationPing.enabled", false); // disable the Mozilla account client association ping; default = true
 user_pref("nimbus.telemetry.targetingContextEnabled", false); // disable Nimbus targeting context telemetry; default = true
-// user_pref("toolkit.telemetry.reportingpolicy.firstRun", false); // mark the data reporting first run as done; only changes when the data choices notice appears, doesn't disable telemetry, and is moot while datareporting.policy.dataSubmissionEnabled is false (Betterfox); unset on a new profile; Firefox reads it as true on first run and then stores false
 
 /** VPN ***/
-// user_pref("browser.contentblocking.report.hide_vpn_banner", true); // hide the Mozilla VPN banner on about:protections; redundant while browser.vpn_promo.enabled is false; default = false
 user_pref("browser.vpn_promo.enabled", false); // disable Mozilla VPN promotions; default = true
-// user_pref("identity.fxaccounts.toolbar.pxiToolbarEnabled.vpnEnabled", false); // hide Mozilla VPN in the account menu; redundant while identity.fxaccounts.toolbar.pxiToolbarEnabled is false; default = true
