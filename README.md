@@ -1,8 +1,15 @@
 # Firefox Hardening
 
-This repository provides a `user.js` file to configure Firefox for better privacy and security, along with scripts to clean up `prefs.js`.
+Cross-platform Firefox profile settings focused on privacy and security, plus optional scripts for cleaning preferences from `prefs.js`.
 
-## How to Use
+## Firefox Preference Sources
+
+Mozilla's [`all.js`](https://searchfox.org/firefox-release/source/modules/libpref/init/all.js) is the source of truth for shared default preferences. Firefox Desktop adds defaults in [`firefox.js`](https://searchfox.org/firefox-release/source/browser/app/profile/firefox.js), while static preferences are declared in [`StaticPrefList.yaml`](https://searchfox.org/firefox-release/source/modules/libpref/init/StaticPrefList.yaml). See Mozilla's [libpref documentation](https://firefox-source-docs.mozilla.org/modules/libpref/index.html) for how these defaults and profile `user.js` settings are loaded.
+
+> [!NOTE]
+> `all.js` is not a complete list of Firefox preferences. Check the Firefox-specific and static preference sources before treating a preference missing there as obsolete.
+
+## Install and Maintain Preferences
 
 1.  **Open your Firefox profile folder.**
     *   In Firefox, go to `Help` > `More Troubleshooting Information`.
@@ -12,19 +19,20 @@ This repository provides a `user.js` file to configure Firefox for better privac
     *   It is highly recommended to back up your entire profile folder.
     *   At a minimum, you should back up your `prefs.js` file.
 
-3.  **Copy `user.js` to your profile folder.**
-    *   Copy the `user.js` file from this repository into your Firefox profile folder.
+3.  **Copy the configuration files to your profile folder.**
+    *   Copy `user.js` from this repository into your Firefox profile folder.
+    *   If you plan to use the cleaner, copy the matching `prefsCleaner.bat` (Windows) or `prefsCleaner.sh` (Linux/macOS) there too. The scripts operate on the folder containing the script.
 
-4.  **Run the preferences cleaner script.**
-    *   On Linux or macOS, run `prefsCleaner.sh`.
-    *   On Windows 10/11, run `prefsCleaner.bat`.
-    *   This will remove any settings from `prefs.js` that are already present in `user.js`, allowing them to be reset to their default values if they become inactive.
+4.  **Run the cleaner when removing or changing managed preferences.**
+    *   Close Firefox, then run `prefsCleaner.sh` on Linux/macOS or `prefsCleaner.bat` on Windows 10/11 from the profile folder.
+    *   The cleaner backs up `prefs.js` and removes entries also present in `user.js`, allowing inactive preferences to return to their defaults.
 
-5.  **Enjoy a more private and secure browsing experience!**
+> [!CAUTION]
+> The cleaner rewrites `prefs.js`; keep a profile backup before using it. On Linux/macOS, `prefsCleaner.sh` checks for updates from the arkenfox repository at startup when `curl` or `wget` is available.
 
 ## Platform-Specific Recommendations
 
-`user.js` is configured to work out of the box across Windows, macOS, and Linux—OS-specific settings for other platforms are harmlessly ignored by Firefox. All adjustments below should be made in the `MY OVERRIDES` section of `user.js` (uncomment to enable, comment out to revert to Firefox's default, or add an explicit override for Betterfox/Smoothfox settings). After commenting out a previously active preference, run `prefsCleaner.bat` or `prefsCleaner.sh` so `prefs.js` resets it to default.
+`user.js` is configured to work out of the box across Windows, macOS, and Linux—OS-specific settings for other platforms are harmlessly ignored by Firefox. Make platform-specific changes in the `MY OVERRIDES` section of `user.js`: uncomment to enable, comment out to revert to Firefox's default, or add an explicit override for Betterfox/Smoothfox settings. After commenting out a previously active preference, run `prefsCleaner.bat` or `prefsCleaner.sh` so `prefs.js` resets it to default.
 
 ### Windows
 
