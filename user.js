@@ -15,7 +15,6 @@ To make lasting changes to preferences, you will have to edit the user.js. */
 *****************************************************************************/
 /** GENERAL ***/
 user_pref("gfx.content.skia-font-cache-size", 20);
-// user_pref("content.notify.interval", 100000); // disabled: removed in Firefox 161 (bug 2075738)
 
 /** GFX ***/
 user_pref("gfx.canvas.accelerated.cache-size", 512);
@@ -75,7 +74,6 @@ user_pref("network.prefetch-next", false);
 /** SEARCH / URL BAR ***/
 user_pref("browser.urlbar.trimHttps", true);
 user_pref("browser.urlbar.untrimOnUserInteraction.featureGate", true);
-// user_pref("browser.search.separatePrivateDefault.ui.enabled", true); // disabled: renamed in bug 2031836 to browser.search.separatePrivateDefault.featureGate (set in MY OVERRIDES)
 user_pref("browser.search.suggest.enabled", false);
 user_pref("browser.urlbar.quicksuggest.enabled", false);
 user_pref("browser.urlbar.groupLabels.enabled", false);
@@ -124,17 +122,12 @@ user_pref("toolkit.telemetry.shutdownPingSender.enabled", false);
 user_pref("toolkit.telemetry.updatePing.enabled", false);
 user_pref("toolkit.telemetry.bhrPing.enabled", false);
 user_pref("toolkit.telemetry.firstShutdownPing.enabled", false);
-// user_pref("toolkit.telemetry.coverage.opt-out", true); // disabled: Coverage Ping removed from Firefox
-// user_pref("toolkit.coverage.opt-out", true); // disabled: Coverage Ping removed from Firefox
-// user_pref("toolkit.coverage.endpoint.base", ""); // disabled: Coverage Ping removed from Firefox
 user_pref("browser.newtabpage.activity-stream.feeds.telemetry", false);
 user_pref("browser.newtabpage.activity-stream.telemetry", false);
 user_pref("datareporting.usage.uploadEnabled", false);
 
 /** EXPERIMENTS ***/
 user_pref("app.shield.optoutstudies.enabled", false);
-// user_pref("app.normandy.enabled", false); // disabled: Normandy removed from Firefox after migration to Nimbus
-// user_pref("app.normandy.api_url", ""); // disabled: Normandy removed from Firefox after migration to Nimbus
 user_pref("nimbus.rollouts.enabled", false);
 
 /** CRASH REPORTS ***/
@@ -293,9 +286,13 @@ user_pref("extensions.postDownloadThirdPartyPrompt", false); // check the site's
 // user_pref("media.wmf.zero-copy-nv12-textures-force-enabled", true); // force zero-copy hardware video decoding even on GPUs and drivers Mozilla has blocked for it; can lower CPU use but risks glitches or crashes; Windows only; default = false
 
 /** MOZILLA UI ***/
+// user_pref("browser.fireButton.enabled", true); // show the Fire Button to clear browsing data and replace open windows with a fresh one; default = false; takes effect at startup
+// user_pref("browser.fireButton.flow", "panel"); // "panel" shows a confirmation panel; "direct" opens Clear Data directly; default = "panel"
 user_pref("browser.menu.showViewImageInfo", true); // show "View Image Info" in the image context menu; default = false (true on Developer Edition)
 // user_pref("browser.newtabpage.activity-stream.system.showWeather", true); // force the New Tab weather widget on where Mozilla hasn't enabled it for your region; it fetches weather for your approximate location; default = set by region
 // user_pref("browser.newtabpage.activity-stream.weather.display", "simple"); // weather widget style: "simple" (temperature only) or "detailed"; default = "detailed"
+// user_pref("browser.privatebrowsing.lockOnScreenLock.enabled", true); // lock private windows when the OS session locks or sleeps; requires featureGate for the setting to appear; available only in Windows/macOS; default = false
+// user_pref("browser.privatebrowsing.lockOnScreenLock.featureGate", true); // expose the private-window lock setting; available only in Windows/macOS; default = false
 user_pref("identity.fxaccounts.toolbar.pxiToolbarEnabled", false); // hide Mozilla product promos in the account menu; default = true
 
 /* widget.non-native-theme.scrollbar.style values (non-default styles are experimental):
@@ -316,6 +313,8 @@ user_pref("network.captive-portal-service.enabled", false); // disable captive p
 user_pref("network.connectivity-service.enabled", false); // disable connectivity checks (plain HTTP requests to firefox-portal-detection.com); default = true
 // user_pref("network.dns.echconfig.enabled", true); // use Encrypted Client Hello when a site's DNS HTTPS record offers it; works with DoH or the OS resolver; default = true
 user_pref("network.file.disable_unc_paths", true); // block UNC network paths (\\server\share) in file:// URLs; Windows only; default = false
+// user_pref("network.http.happy_eyeballs_enabled", true); // enable Happy Eyeballs v3 connection establishment across IPv4/IPv6; default = false
+// user_pref("network.http.happy_eyeballs_upgrade_enabled", true); // use Happy Eyeballs v3 for HTTP upgrade requests such as WebSockets; default = false
 
 /* network.trr.mode values:
 0 = off (default)
@@ -371,7 +370,7 @@ user_pref("browser.search.separatePrivateDefault.featureGate", true); // show th
 // user_pref("browser.urlbar.mdn.featureGate", false); // disable MDN suggestions in the address bar; redundant while browser.urlbar.quicksuggest.enabled is false (Betterfox); default = true in the US with supported English locales, false elsewhere
 user_pref("browser.urlbar.showSearchTerms.enabled", false); // show the URL instead of the search terms on result pages; only matters while showSearchTerms.featureGate is true; default = true
 // user_pref("browser.urlbar.suggest.quicksuggest.all", false); // disable Firefox Suggest results (sponsored and non-sponsored); redundant while browser.urlbar.quicksuggest.enabled is false (Betterfox); default = varies by region and locale
-// user_pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false); // migration only since Firefox 146; browser.urlbar.suggest.quicksuggest.all now controls both sponsored and non-sponsored Suggest results
+// user_pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false); // separately controls non-sponsored Firefox Suggest results; redundant while browser.urlbar.quicksuggest.enabled is false; default = false
 // user_pref("browser.urlbar.suggest.quicksuggest.sponsored", false); // disable sponsored Firefox Suggest results; redundant while browser.urlbar.quicksuggest.enabled is false (Betterfox); default = varies by region and locale
 // user_pref("browser.urlbar.suggest.searches", false); // disable search engine suggestions in the address bar; redundant while browser.search.suggest.enabled is false (Betterfox); default = true
 // user_pref("browser.urlbar.weather.featureGate", false); // disable weather suggestions in the address bar; redundant while browser.urlbar.quicksuggest.enabled is false (Betterfox); default = varies by region and locale
