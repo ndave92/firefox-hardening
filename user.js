@@ -423,4 +423,9 @@ user_pref("identity.fxaccounts.telemetry.clientAssociationPing.enabled", false);
 user_pref("nimbus.telemetry.targetingContextEnabled", false); // disable Nimbus targeting context telemetry; default = true
 
 /** VPN ***/
+// user_pref("browser.ipProtection.autoRestoreEnabled", true); // auto-restore the VPN connection when a browser session is restored; default = false
+// user_pref("browser.ipProtection.autoStartEnabled", true); // connect the proxy during browser startup; default = false
+// user_pref("browser.ipProtection.autoStartPrivateEnabled", true); // auto-start the proxy in private browsing windows; default = false
+// user_pref("browser.ipProtection.enabled", true); // IP Protection feature gate; internal name for Firefox's free built-in VPN; default = false
+// user_pref("browser.ipProtection.features.autoStart", true); // enable the auto-start capability; default = false
 user_pref("browser.vpn_promo.enabled", false); // disable Mozilla VPN promotions; default = true
