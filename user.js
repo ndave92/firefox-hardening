@@ -268,6 +268,9 @@ user_pref("widget.non-native-theme.use-theme-accent", false); // use Firefox's a
 // user_pref("privacy.clearSiteData.siteSettings", true); // Settings > Clear Data: site settings checked by default; default = false
 // user_pref("privacy.sanitize.timeSpan", 0); // default time range in the Clear History dialog (0 = everything, 1 = last hour, 2 = last 2 hours, 3 = last 4 hours, 4 = today); default = 1
 
+/** COOKIES ***/
+user_pref("network.cookie.blockFileScheme", true); // block cookies on file:// URLs; default = false
+
 /** DOWNLOADS ***/
 user_pref("browser.download.always_ask_before_handling_new_types", true); // ask what to do with file types Firefox hasn't handled before; default = false
 // user_pref("browser.download.alwaysOpenPanel", false); // don't open the downloads panel when a download starts; default = true
