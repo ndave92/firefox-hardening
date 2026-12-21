@@ -2,5 +2,7 @@
    Keep this file small and import per-site and PDF viewer fixes. */
 
 @import url("content/epic-games-store.css");
-@import url("content/nova-pdf-sidebar.css");
-@import url("content/nova-pdf-toolbar.css");
+@import url("content/nova-pdf-sidebar.css")
+    -moz-pref("pdfjs.enableNova");
+@import url("content/nova-pdf-toolbar.css")
+    -moz-pref("pdfjs.enableNova");

@@ -1,5 +1,8 @@
 /* Firefox browser UI customizations */
 
-@import url("ui/bookmarks-toolbar.css");
-@import url("ui/screenshots.css");
-@import url("ui/nova-pdf-zoom-popup.css");
+@import url("ui/bookmarks-toolbar.css")
+    -moz-pref("browser.nova.enabled");
+@import url("ui/screenshots.css")
+    -moz-pref("browser.nova.enabled");
+@import url("ui/nova-pdf-zoom-popup.css")
+    -moz-pref("pdfjs.enableNova");

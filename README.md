@@ -81,13 +81,13 @@ The optional [`chrome/`](./chrome) directory contains modular CSS tweaks for Fir
 ### What They Modify
 
 *   **`chrome/userChrome.css`** (browser UI):
-    *   `ui/bookmarks-toolbar.css`: Tightens bookmark item padding/margins on the bookmarks toolbar for a cleaner Nova layout.
-    *   `ui/screenshots.css`: Adjusts padding, spacing, and corner rounding on the Firefox Screenshots overlay buttons.
-    *   `ui/nova-pdf-zoom-popup.css`: Restyles the PDF.js zoom dropdown to match Nova's palette, rounded popup panel, and pill-shaped items instead of the legacy dropdown styling (scoped to the English `"Automatic Zoom"` label).
+    *   `ui/bookmarks-toolbar.css`: Tightens bookmark item padding/margins on the bookmarks toolbar for a cleaner Nova layout. Applied only when `browser.nova.enabled` is enabled.
+    *   `ui/screenshots.css`: Adjusts padding, spacing, and corner rounding on the Firefox Screenshots overlay buttons. Applied only when `browser.nova.enabled` is enabled.
+    *   `ui/nova-pdf-zoom-popup.css`: Restyles the PDF.js zoom dropdown to match Nova's palette, rounded popup panel, and pill-shaped items instead of the legacy dropdown styling (scoped to the English `"Automatic Zoom"` label). Applied only when `pdfjs.enableNova` is enabled.
 *   **`chrome/userContent.css`** (web pages & built-in PDF viewer):
     *   `content/epic-games-store.css`: Forces `image-rendering: auto` on `epicgames.com` and `store.epicgames.com` to fix jagged image scaling in Firefox.
-    *   `content/nova-pdf-sidebar.css`: Fixes alignment and icon centering issues in the Nova PDF.js sidebar (Pages header, Views selector, Add File button, and outline toggles).
-    *   `content/nova-pdf-toolbar.css`: Unifies the Nova PDF.js toolbar button sizing/spacing and combines the page number input and total page count into a single pill counter.
+    *   `content/nova-pdf-sidebar.css`: Fixes alignment and icon centering issues in the Nova PDF.js sidebar (Pages header, Views selector, Add File button, and outline toggles). Applied only when `pdfjs.enableNova` is enabled.
+    *   `content/nova-pdf-toolbar.css`: Unifies the Nova PDF.js toolbar button sizing/spacing and combines the page number input and total page count into a single pill counter. Applied only when `pdfjs.enableNova` is enabled.
 
 ## Disclaimer
 
