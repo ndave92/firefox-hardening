@@ -40,7 +40,8 @@ Mozilla's [`all.js`](https://searchfox.org/firefox-release/source/modules/libpre
 | --- | --- | --- |
 | `network.file.disable_unc_paths` (`true`) | Enabled (`MY OVERRIDES`) | **Keep enabled** for security (blocks `\\server\share` UNC paths in `file://` URLs). Comment out only if you open SMB/network shares directly in Firefox. |
 | `layout.word_select.eat_space_to_next_word` (`false`) | Enabled (`MY OVERRIDES`) | **Keep enabled** if you don't want double-clicking a word to select the trailing space (Windows default is `true`). Comment out to restore native Windows behavior. |
-| `browser.privateWindowSeparation.enabled` (`false`) | Enabled (Betterfox) | Groups Private windows with normal windows on the taskbar. Add `user_pref("browser.privateWindowSeparation.enabled", true);` to `MY OVERRIDES` if you prefer a separate taskbar icon. |
+| `browser.privateWindowSeparation.enabled` (`false`) | Commented out | **Optional**: Uncomment to group Private windows with normal windows on the taskbar instead of giving them a separate icon. |
+| `default-browser-agent.enabled` (`false`) | Enabled (`MY OVERRIDES`) | **Keep enabled** to stop the scheduled Default Browser Agent task from reporting your default browser or showing notifications. The task still runs, but exits immediately. |
 | `toolkit.winRegisterApplicationRestart` (`false`) | Commented out | **Enable** if you don't want Windows to automatically relaunch Firefox after a reboot/update. |
 | `geo.provider.ms-windows-location` (`false`) | Commented out | **Enable** if you grant geolocation to specific sites and want to block the Windows Location Service (Betterfox already blocks geolocation globally via `permissions.default.geo = 2`). |
 | `gfx.font_rendering.cleartype_params.rendering_mode` (`5`) & `cleartype_level` (`100`) | Commented out | **Optional**: Enable for sharper natural-symmetric ClearType font rendering instead of the system default. |
@@ -64,7 +65,7 @@ Mozilla's [`all.js`](https://searchfox.org/firefox-release/source/modules/libpre
 | --- | --- | --- |
 | `browser.tabs.searchclipboardfor.middleclick` (`false`) | Enabled (`MY OVERRIDES`) | **Keep enabled** to prevent middle-clicking the New Tab button from accidentally pasting/searching clipboard contents (Linux default is `true`). Comment out if you rely on this behavior. |
 | `widget.non-native-theme.use-theme-accent` (`false`) | Enabled (`MY OVERRIDES`) | **Keep enabled** for anti-fingerprinting (hides your GTK/desktop accent color from CSS `AccentColor`). Comment out to match your desktop theme accent. |
-| `apz.overscroll.enabled` (`true`) | Enabled (Smoothfox) | Enables elastic overscroll bounce (off by default on Linux). Add `user_pref("apz.overscroll.enabled", false);` to `MY OVERRIDES` if you prefer standard non-bouncing scroll. |
+| `apz.overscroll.enabled` (`true`) | Enabled (Smoothfox) | Matches Firefox's default (elastic overscroll bounce). Add `user_pref("apz.overscroll.enabled", false);` to `MY OVERRIDES` if you prefer standard non-bouncing scroll. |
 | `geo.provider.use_geoclue` (`false`) | Commented out | **Enable** if you grant geolocation to specific sites and want to block the GeoClue service (Betterfox already blocks geolocation globally). |
 | `media.av1.enabled` (`false`) | Commented out | **Optional (older hardware)**: Enable on GPUs/CPUs without hardware AV1 decoding to save CPU and battery (sites fall back to VP9/H.264). |
 

@@ -116,13 +116,11 @@ user_pref("datareporting.policy.dataSubmissionEnabled", false);
 user_pref("datareporting.usage.uploadEnabled", false);
 user_pref("toolkit.telemetry.archive.enabled", false);
 user_pref("toolkit.telemetry.bhrPing.enabled", false);
-user_pref("toolkit.telemetry.enabled", false);
 user_pref("toolkit.telemetry.firstShutdownPing.enabled", false);
 user_pref("toolkit.telemetry.newProfilePing.enabled", false);
 user_pref("toolkit.telemetry.server", "data:,");
 user_pref("toolkit.telemetry.shutdownPingSender.enabled", false);
 user_pref("toolkit.telemetry.unified", false);
-user_pref("toolkit.telemetry.updatePing.enabled", false);
 user_pref("browser.newtabpage.activity-stream.feeds.telemetry", false);
 user_pref("browser.newtabpage.activity-stream.telemetry", false);
 
@@ -201,7 +199,7 @@ Enter your scrolling overrides below this line: */
 /* Credit: https://github.com/AveYo/fox/blob/cf56d1194f4e5958169f9cf335cd175daa48d349/Natural%20Smooth%20Scrolling%20for%20user.js
 Recommended for 120hz+ displays.
 Largely matches Chrome flags: Windows Scrolling Personality and Smooth Scrolling */
-user_pref("apz.overscroll.enabled", true); // DEFAULT NON-LINUX
+user_pref("apz.overscroll.enabled", true); // DEFAULT
 user_pref("general.smoothScroll", true); // DEFAULT
 user_pref("general.smoothScroll.currentVelocityWeighting", "1");
 user_pref("general.smoothScroll.msdPhysics.continuousMotionMaxDeltaMS", 12);
@@ -269,7 +267,8 @@ user_pref("widget.non-native-theme.use-theme-accent", false); // use Firefox's a
 // user_pref("privacy.sanitize.timeSpan", 0); // default time range in the Clear History dialog (0 = everything, 1 = last hour, 2 = last 2 hours, 3 = last 4 hours, 4 = today); default = 1
 
 /** COOKIES ***/
-user_pref("network.cookie.blockFileScheme", true); // block cookies on file:// URLs; default = false
+user_pref("network.cookie.blockFileScheme", true); // block cookies on file:// URLs; default = false (true on Nightly)
+user_pref("network.cookie.sameSite.schemeful", true); // treat http:// and https:// versions of a site as cross-site for SameSite cookies; default = false (true on Nightly)
 
 /** DOWNLOADS ***/
 user_pref("browser.download.always_ask_before_handling_new_types", true); // ask what to do with file types Firefox hasn't handled before; default = false
@@ -294,8 +293,8 @@ user_pref("extensions.postDownloadThirdPartyPrompt", false); // check the site's
 user_pref("browser.menu.showViewImageInfo", true); // show "View Image Info" in the image context menu; default = false (true on Developer Edition)
 // user_pref("browser.newtabpage.activity-stream.system.showWeather", true); // force the New Tab weather widget on where Mozilla hasn't enabled it for your region; it fetches weather for your approximate location; default = set by region
 // user_pref("browser.newtabpage.activity-stream.weather.display", "simple"); // weather widget style: "simple" (temperature only) or "detailed"; default = "detailed"
-// user_pref("browser.privatebrowsing.lockOnScreenLock.enabled", true); // lock private windows when the OS session locks or sleeps; requires featureGate for the setting to appear; available only in Windows/macOS; default = false
-// user_pref("browser.privatebrowsing.lockOnScreenLock.featureGate", true); // expose the private-window lock setting; available only in Windows/macOS; default = false
+// user_pref("browser.privatebrowsing.lockOnScreenLock.enabled", true); // lock private windows when the OS session locks or sleeps; needs Firefox 163 or later and featureGate; Windows and macOS only; default = false
+// user_pref("browser.privatebrowsing.lockOnScreenLock.featureGate", true); // expose the private-window lock setting; needs Firefox 163 or later; Windows and macOS only; default = false (true on Nightly)
 user_pref("identity.fxaccounts.toolbar.pxiToolbarEnabled", false); // hide Mozilla product promos in the account menu; default = true
 
 /* widget.non-native-theme.scrollbar.style values (non-default styles are experimental):
@@ -316,8 +315,10 @@ user_pref("network.captive-portal-service.enabled", false); // disable captive p
 user_pref("network.connectivity-service.enabled", false); // disable connectivity checks (plain HTTP requests to firefox-portal-detection.com); default = true
 // user_pref("network.dns.echconfig.enabled", true); // use Encrypted Client Hello when a site's DNS HTTPS record offers it; works with DoH or the OS resolver; default = true
 user_pref("network.file.disable_unc_paths", true); // block UNC network paths (\\server\share) in file:// URLs; Windows only; default = false
-// user_pref("network.http.happy_eyeballs_enabled", true); // enable Happy Eyeballs v3 connection establishment across IPv4/IPv6; default = false
-// user_pref("network.http.happy_eyeballs_upgrade_enabled", true); // use Happy Eyeballs v3 for HTTP upgrade requests such as WebSockets; default = false
+// user_pref("network.http.happy_eyeballs_enabled", true); // enable Happy Eyeballs v3 connection establishment across IPv4/IPv6; default = false (true on Nightly, and on desktop from Firefox 163)
+// user_pref("network.http.happy_eyeballs_upgrade_enabled", true); // use Happy Eyeballs v3 for HTTP upgrade requests such as WebSockets; default = false (true on Nightly)
+user_pref("network.lna.block_insecure_contexts", true); // block insecure http:// pages from reaching your local network or localhost without prompting; sites you explicitly allowed still work; default = false
+user_pref("network.lna.block_trackers", true); // block tracker scripts from reaching your local network or localhost without prompting; sites you explicitly allowed still work; default = false
 
 /* network.trr.mode values:
 0 = off (default)
@@ -343,9 +344,11 @@ user_pref("browser.cache.memory.max_entry_size", 20480); // largest single entry
 // user_pref("permissions.default.local-network", 0); // ask before sites connect to devices on your local network; default = 0
 // user_pref("permissions.default.loopback-network", 0); // ask before sites connect to services on this computer (localhost); default = 0
 // user_pref("permissions.default.microphone", 0); // ask before sites use the microphone; default = 0
+// user_pref("permissions.default.register-protocol-handler", 2); // stop sites from asking to open link types such as mailto: (no "allow" option); default = 0
 // user_pref("permissions.default.screen-wake-lock", 1); // allow sites to keep the screen awake (e.g. video, presentations); default = 1
 // user_pref("permissions.default.shortcuts", 0); // sites may override Firefox keyboard shortcuts; 2 blocks this (no "ask" option); default = 0
 user_pref("permissions.default.xr", 2); // block WebXR (VR/AR) requests; allow per site in site permissions; default = 0
+user_pref("permissions.expireUnused.enabled", true); // remove saved site permissions after 13 months without interacting with the site; default = false (true on Nightly)
 
 /** PRIVACY ***/
 user_pref("device.sensors.enabled", false); // block all device sensor events (orientation, motion, light, proximity) for websites; overrides the per-sensor prefs below; default = true
@@ -357,6 +360,8 @@ user_pref("device.sensors.enabled", false); // block all device sensor events (o
 user_pref("dom.battery.enabled", false); // disable the Battery API; websites can't use navigator.getBattery() anyway (chrome-only), so this is defense in depth; default = true
 // user_pref("dom.event.clipboardevents.enabled", false); // stop sites from detecting or changing copy, cut and paste; breaks paste in web editors (e.g. Google Docs); default = true
 // user_pref("dom.gamepad.enabled", false); // disable the Gamepad API; breaks browser games and cloud gaming (e.g. Xbox Cloud Gaming); default = true
+user_pref("dom.reporting.enabled", false); // disable the Reporting API, which lets sites collect browser-generated reports (e.g. policy violations, deprecations); complements security.csp.reporting.enabled (Betterfox); default = true
+user_pref("dom.reporting.header.enabled", false); // ignore report endpoints that sites register for their whole origin through response headers; default = true
 // user_pref("privacy.trackingprotection.allow_list.baseline.enabled", true); // strict tracking protection: keep the exceptions that fix major site breakage; default = true
 // user_pref("privacy.trackingprotection.allow_list.convenience.enabled", true); // strict tracking protection: keep the exceptions that fix minor breakage, which may allow some trackers; default = true
 
@@ -383,6 +388,7 @@ user_pref("browser.urlbar.showSearchTerms.enabled", false); // show the URL inst
 /** SECURITY ***/
 user_pref("dom.disable_window_move_resize", true); // stop sites from moving or resizing the browser window; default = false
 user_pref("dom.security.https_only_mode_send_http_background_request", false); // HTTPS-Only: don't send a background plain HTTP request when HTTPS is slow; the fallback page may take longer to appear; default = true
+// user_pref("security.block_fileuri_script_with_wrong_mime", true); // block scripts on file:// pages unless the OS maps their extension to a JavaScript type; may break local HTML files; default = false
 user_pref("security.cert_pinning.enforcement_level", 2); // strict certificate pinning, also for user-added root certificates; breaks antivirus HTTPS scanning, corporate TLS proxies and debugging proxies (mitmproxy, Fiddler) on pinned sites; default = 1
 // user_pref("security.OCSP.enabled", 1); // fetch OCSP for DV and EV certificates (0 = off, 1 = DV and EV, 2 = EV only); Betterfox sets 0 and relies on CRLite; default = 1
 // user_pref("security.OCSP.require", true); // hard-fail: block the site when its OCSP server can't be reached; breaks sites while responders are down; default = false
@@ -397,6 +403,7 @@ user_pref("security.ssl.require_safe_negotiation", true); // refuse TLS servers 
 4 = TLS 1.3 */
 // user_pref("security.tls.version.min", 3); // minimum TLS version; 4 breaks sites without TLS 1.3; default = 3
 user_pref("signon.autofillForms", false); // don't autofill saved logins on page load, pick them from the field instead; default = true
+user_pref("svg.use-element.block-inline-event-handlers", true); // block inline event handlers in content cloned by SVG <use>, a possible script injection path; default = false (true on Nightly)
 
 /** SESSION ***/
 user_pref("browser.sessionstore.privacy_level", 2); // don't save form data, POST data or cookies in session restore for any site (0 = all sites, 1 = unencrypted sites only, 2 = none); default = 0
@@ -422,7 +429,9 @@ user_pref("layout.word_select.eat_space_to_next_word", false); // double-clickin
 /** TELEMETRY ***/
 user_pref("beacon.enabled", false); // disable navigator.sendBeacon() (stays exposed as a no-op returning true since bug 1961408, so no uBlock Origin workaround is needed); trackers can still use fetch() with keepalive, so the gain is small; default = true
 user_pref("browser.search.serpEventTelemetryCategorization.enabled", false); // disable categorization of search result pages for telemetry; default = true
+user_pref("default-browser-agent.enabled", false); // make the scheduled Default Browser Agent task, which reports your default browser and can show notifications, exit without doing anything; Windows only; default = true
 user_pref("identity.fxaccounts.telemetry.clientAssociationPing.enabled", false); // disable the Mozilla account client association ping; default = true
+user_pref("identity.fxaccounts.telemetry.clientInfoPing.enabled", false); // disable the daily Mozilla account client info ping, which is defined independently of the general telemetry opt-out; default = true
 user_pref("nimbus.telemetry.targetingContextEnabled", false); // disable Nimbus targeting context telemetry; default = true
 
 /** VPN ***/
