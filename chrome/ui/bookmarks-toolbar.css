@@ -1,8 +1,10 @@
 #PersonalToolbar {
   padding-block: 0 4px !important;
 
-  /* Firefox drops this to 1px in compact mode (4px in standard) */
   :root[uidensity="compact"] & {
+    padding-block-end: 2px !important;
+
+    /* Firefox drops this to 1px in compact mode (4px in standard) */
     --bookmark-block-padding: 2px;
   }
 }
@@ -11,4 +13,9 @@
 #OtherBookmarks {
   padding-inline: 8px !important;
   margin-inline: 0 !important;
+
+  /* The address bar row above already adds 4px of space */
+  :root[uidensity="compact"] & {
+    margin-block-start: 0 !important;
+  }
 }
