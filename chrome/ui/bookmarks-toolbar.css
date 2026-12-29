@@ -1,5 +1,10 @@
 #PersonalToolbar {
   padding-block: 0 4px !important;
+
+  /* Firefox drops this to 1px in compact mode (4px in standard) */
+  :root[uidensity="compact"] & {
+    --bookmark-block-padding: 2px;
+  }
 }
 
 #PlacesToolbarItems > .bookmark-item,
