@@ -5,7 +5,7 @@
     background-position: center 8px !important;
 }
 
-screenshots-buttons {
+screenshots-buttons:not([mode="mini-window"]) {
     padding: 8px !important;
     border-radius: 16px !important;
     --button-border-radius: 8px !important;

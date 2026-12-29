@@ -6,11 +6,11 @@ Firefox PDF.js - Nova sidebar fixes
 
 /* Keep the Pages title centered between equally wide side columns. */
 html[mozdisallowselectionprint] #viewsManagerTitle {
-    --nova-views-selector-width: 60px;
-
     padding: 12px !important;
 
     &:has(> #viewsManagerHeaderLabel[data-l10n-id="pdfjs-views-manager-pages-title"]) {
+        --nova-views-selector-width: 60px;
+
         display: grid !important;
         grid-template-columns:
             minmax(var(--nova-views-selector-width), 1fr)
@@ -24,6 +24,7 @@ html[mozdisallowselectionprint] #viewsManagerTitle {
         & > #viewsManagerSelector {
             grid-column: 1;
             justify-self: start;
+            width: var(--nova-views-selector-width) !important;
         }
 
         & > #viewsManagerHeaderLabel {
@@ -40,7 +41,6 @@ html[mozdisallowselectionprint] #viewsManagerTitle {
     }
 
     & > #viewsManagerSelector {
-        width: var(--nova-views-selector-width) !important;
         height: 32px !important;
         flex-shrink: 0 !important;
     }

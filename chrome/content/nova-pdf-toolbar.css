@@ -92,9 +92,10 @@ html[mozdisallowselectionprint] #toolbarViewerLeft {
     appearance: textfield !important;
     box-sizing: border-box !important;
 
-    width: 1.6ch !important;
-    min-width: 1.6ch !important;
-    max-width: 4ch !important;
+    field-sizing: content !important;
+    width: auto !important;
+    min-width: 1ch !important;
+    max-width: 8ch !important;
     height: var(--nova-page-counter-line-height) !important;
 
     padding: 0 !important;
@@ -112,16 +113,6 @@ html[mozdisallowselectionprint] #toolbarViewerLeft {
     font-weight: 500 !important;
     text-align: center !important;
     color: var(--field-color) !important;
-}
-
-/* If supported, allow the input to size to content */
-@supports (field-sizing: content) {
-    #toolbarViewerLeft #pageNumber {
-        field-sizing: content !important;
-        width: auto !important;
-        min-width: 1ch !important;
-        max-width: 4ch !important;
-    }
 }
 
 /* Total page count */
@@ -145,8 +136,9 @@ html[mozdisallowselectionprint] #toolbarViewerLeft {
     white-space: nowrap !important;
 }
 
-/* Center the English "of" prefix while keeping the native PDF.js label. */
-#toolbarViewerLeft > .toolbarHorizontalGroup:has(> #numPages:lang(en)[data-l10n-id="pdfjs-of-pages"]) {
+/* Center the English "of" prefix while keeping the native PDF.js label.
+   Keep :lang() outside :has(): inside it, Firefox leaves this applied when the label changes. */
+#toolbarViewerLeft > .toolbarHorizontalGroup:lang(en):has(> #numPages[data-l10n-id="pdfjs-of-pages"]) {
     --nova-page-of-half-width: 0.45em;
     --nova-page-of-space: 0.27em;
 

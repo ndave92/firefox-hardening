@@ -75,14 +75,14 @@ Firefox PDF.js - Nova zoom dropdown
     align-items: center !important;
 }
 
-/* Hover and keyboard navigation */
-#ContentSelectDropdownPopup:has(> menuitem[label="Automatic Zoom"]) > menuitem[_moz-menuactive="true"] {
-    background: var(--nova-zoom-hover) !important;
+/* Selected zoom level */
+#ContentSelectDropdownPopup:has(> menuitem[label="Automatic Zoom"]) > menuitem[selected] {
+    background: var(--nova-zoom-selected) !important;
     color: var(--nova-zoom-text) !important;
 }
 
-/* Selected zoom level */
-#ContentSelectDropdownPopup:has(> menuitem[label="Automatic Zoom"]) > menuitem[selected="true"] {
-    background: var(--nova-zoom-selected) !important;
+/* Hover and keyboard navigation */
+#ContentSelectDropdownPopup:has(> menuitem[label="Automatic Zoom"]) > menuitem[_moz-menuactive="true"] {
+    background: var(--nova-zoom-hover) !important;
     color: var(--nova-zoom-text) !important;
 }

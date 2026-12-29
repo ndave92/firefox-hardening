@@ -86,7 +86,7 @@ The optional [`chrome/`](./chrome) directory contains modular CSS tweaks for Fir
     *   `ui/screenshots.css`: Adjusts padding, spacing, and corner rounding on the Firefox Screenshots overlay buttons. Applied only when `browser.nova.enabled` is enabled.
     *   `ui/nova-pdf-zoom-popup.css`: Restyles the PDF.js zoom dropdown to match Nova's palette, rounded popup panel, and pill-shaped items instead of the legacy dropdown styling (scoped to the English `"Automatic Zoom"` label). Applied only when `pdfjs.enableNova` is enabled.
 *   **`chrome/userContent.css`** (web pages & built-in PDF viewer):
-    *   `content/epic-games-store.css`: Forces `image-rendering: auto` on `epicgames.com` and `store.epicgames.com` to fix jagged image scaling in Firefox.
+    *   `content/epic-games-store.css`: Forces `image-rendering: auto` on `epicgames.com` and its subdomains to fix jagged image scaling in Firefox.
     *   `content/nova-pdf-sidebar.css`: Fixes alignment and icon centering issues in the Nova PDF.js sidebar (Pages header, Views selector, Add File button, and outline toggles). Applied only when `pdfjs.enableNova` is enabled.
     *   `content/nova-pdf-toolbar.css`: Unifies the Nova PDF.js toolbar button sizing/spacing and combines the page number input and total page count into a single pill counter. Applied only when `pdfjs.enableNova` is enabled.
 
